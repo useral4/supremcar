@@ -248,9 +248,23 @@ function layout() {
   const left = w / 2 - 1878 * k, top = cy - 1104 * k, oy = top + 1601 * k;
   const hubX = left + 903 * k, hubY = top + 1333 * k, target = w * (tablet ? .5 : .36);
   geometry = {w, h, cy, ox: (2.23 * hubX - target) / 1.23, oy, hubX, hubY, spacing: mobile ? 130 : 242};
-  $('#ticker').style.top = Math.min(h - (mobile ? 205 : 184), tablet ? oy + 46 : Math.max(.57 * h, oy) + 32) + 'px';
+  $('#ticker').style.top = Math.min(h - 184, tablet ? oy + 46 : Math.max(.57 * h, oy) + 32) + 'px';
+  placeMobileControls();
   $('#wheelCards').style.top = tablet ? '' : Math.max(header + 16, h / 2 - 182) + 'px';
   renderCamera(); renderTicker();
+}
+
+function placeMobileControls() {
+  const dark = $('#dark');
+  if (!geometry || geometry.w > 600 || dark.hidden || state.step === 3) return;
+  const active = controls[state.step];
+  if (active.hidden) return;
+  if (state.step === 0) {
+    const tickerLimit = $('.selection').getBoundingClientRect().top - active.offsetHeight - 8;
+    active.style.top = Math.max($('.header').offsetHeight, Math.min(geometry.oy + 46, tickerLimit)) + 'px';
+  } else {
+    dark.style.setProperty('--scene-copy-bottom', (dark.clientHeight - active.getBoundingClientRect().top + 8) + 'px');
+  }
 }
 
 function updateSelection() {
@@ -285,7 +299,10 @@ function paintHeader(from, to) {
     else link.removeAttribute('aria-current');
   });
   return tween(440, t => {
-    $('.pill').style.transform = 'translateX(' + (start + (end - start) * t) * 100 + '%)';
+    const links = $('.tabs').querySelectorAll('a');
+    const first = links[start], last = links[end], pill = $('.pill');
+    pill.style.width = (first.offsetWidth + (last.offsetWidth - first.offsetWidth) * t) + 'px';
+    pill.style.transform = 'translateX(' + (first.offsetLeft + (last.offsetLeft - first.offsetLeft) * t) + 'px)';
   }, out);
 }
 
@@ -709,6 +726,9 @@ setLayers(layers, 0);
 void paintHeader('home', 'home');
 layout();
 window.addEventListener('resize', layout);
+window.addEventListener('resize', () => { if (!busy) void paintHeader(activeRoute, activeRoute); });
+const sceneLayoutObserver = new ResizeObserver(placeMobileControls);
+for (const node of [$('.selection'), ...controls]) sceneLayoutObserver.observe(node);
 $('#app').inert = false;
 const initialRoute = routeFromHash();
 request('route', initialRoute);

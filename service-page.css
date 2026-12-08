@@ -7,6 +7,19 @@
 html:has(.static-service),body.static-service{height:auto;min-height:100%;overflow:auto}
 .static-service{background:#151010;font-size:15px}
 .static-service .header{position:relative;background:#100d0d;border-bottom:1px solid #322827}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+  .header{view-transition-name:suprem-navigation}
+  ::view-transition-group(suprem-navigation){animation-duration:280ms}
+  ::view-transition-old(root){animation:250ms ease-out both page-content-out}
+  ::view-transition-new(root){animation:390ms cubic-bezier(.22,1,.36,1) both page-content-in}
+  html:active-view-transition #app{opacity:1!important}
+}
+@keyframes page-content-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes page-content-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}
+}
 .static-service .tabs a{min-height:100%;text-align:center;color:#ebe1df}
 .static-service .tabs a[aria-current]{background:var(--light);color:#241915;border-radius:4px}
 .static-service main{max-width:1284px;margin:auto;padding:20px var(--stage-pad) 36px}

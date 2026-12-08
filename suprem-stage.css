@@ -5,7 +5,7 @@ a{color:inherit;text-decoration:none}
 .brand{display:block;width:min(145px,100%)}
 .brand img{display:block;width:100%;height:auto}
 #light .brand{background:#100d0d;padding:5px 9px;border-radius:4px}
-.tabs a{display:grid;place-items:center;min-width:0;font-size:12px;padding:2px;color:#ddd;white-space:nowrap}
+.tabs a{display:grid;place-items:center;min-width:0;font-size:14px;padding:4px;color:#eee6e3;white-space:nowrap}
 #light .tabs a{color:#635854}
 .tabs a:not([aria-current]):hover,.tabs button:not([aria-current]):hover{color:var(--accent)}
 .price{font-size:19px}
@@ -68,7 +68,7 @@ a{color:inherit;text-decoration:none}
   .brand{width:106px}
   #light .brand{padding:4px 5px}
   .price{font-size:13px}
-  .tabs a{font-size:11px;white-space:normal;text-align:center;line-height:1.08;overflow-wrap:anywhere}
+  .tabs a{font-size:13px;white-space:normal;text-align:center;line-height:1.12}
   .tk{font-size:16px;white-space:normal;line-height:1.14}
   .ticker-sub{font-size:11px}
   .wc b,.wc small{line-height:1.1}
@@ -76,7 +76,7 @@ a{color:inherit;text-decoration:none}
   .selection h1{font-size:20px}
   .selection p{font-size:12px;line-height:1.24}
   .selection a{min-height:36px;font-size:12px}
-  #dark[data-step="1"] .selection,#dark[data-step="2"] .selection{bottom:128px}
+  #dark[data-step="1"] .selection,#dark[data-step="2"] .selection{bottom:var(--scene-copy-bottom,140px)}
   .mc img{height:45px}
   #dark[data-step="1"] .selection div,#dark[data-step="2"] .selection div{background:#080606bc;padding:6px 8px;border-radius:4px}
 }
