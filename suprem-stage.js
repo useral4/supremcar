@@ -104,12 +104,15 @@ function showSceneFilm(index) {
   video.muted = true;
   video.playsInline = true;
   video.preload = 'none';
-  const stop = make('button', 'intro-stop', $('#dark'));
-  stop.type = 'button';
-  stop.hidden = true;
-  stop.title = index === 0 ? 'Пропустить заставку' : 'Пропустить видео детейлинга';
-  stop.setAttribute('aria-label', stop.title);
-  stop.innerHTML = '<svg aria-hidden="true"><use href="#skip-icon"/></svg>';
+  const stop = index === 0 ? null : make('button', 'intro-stop', $('#dark'));
+  if (stop) {
+    stop.type = 'button';
+    stop.hidden = true;
+    stop.title = 'Пропустить видео детейлинга';
+    stop.setAttribute('aria-label', stop.title);
+    stop.innerHTML = '<svg aria-hidden="true"><use href="#skip-icon"/></svg>';
+    stop.onclick = () => void holdLastFrame(true);
+  }
   let closed = false;
   let settling = false;
 
@@ -120,7 +123,7 @@ function showSceneFilm(index) {
     video.removeAttribute('src');
     video.load();
     scene.remove();
-    stop.remove();
+    stop?.remove();
     reduce.removeEventListener('change', dismiss);
     document.removeEventListener('visibilitychange', hideInBackground);
   }
@@ -129,8 +132,10 @@ function showSceneFilm(index) {
   }
   function pauseIntro(restoreFocus = false) {
     video.pause();
-    if (restoreFocus && document.activeElement === stop) buttons[0][index].focus({preventScroll: true});
-    stop.hidden = true;
+    if (stop) {
+      if (restoreFocus && document.activeElement === stop) buttons[0][index].focus({preventScroll: true});
+      stop.hidden = true;
+    }
     document.removeEventListener('visibilitychange', hideInBackground);
   }
   async function holdLastFrame(advance = false) {
@@ -138,12 +143,11 @@ function showSceneFilm(index) {
     pauseIntro(true);
     if (index === 0) {
       // The paint layer owns the final frame; never leave it on the body layer.
-      const naturalEnd = video.ended;
       const lastFrame = layers[1].querySelector('img');
       lastFrame.loading = 'eager';
       try { await lastFrame.decode(); } catch { dismiss(); return; }
       if (!closed && advance && activeRoute === 'home' && state.selected[0] === 0 && !busy) {
-        request(naturalEnd ? 'film-end' : 'option', 1);
+        request('film-end', 1);
       } else if (!busy) dismiss();
       return;
     }
@@ -160,10 +164,9 @@ function showSceneFilm(index) {
   }
 
   scene.hidden = true;
-  stop.onclick = () => void holdLastFrame(true);
   video.addEventListener('playing', () => {
     scene.hidden = false;
-    stop.hidden = false;
+    if (stop) stop.hidden = false;
   }, {once: true});
   video.addEventListener('ended', () => void holdLastFrame(true), {once: true});
   video.addEventListener('error', dismiss, {once: true});
@@ -273,7 +276,7 @@ function updateSelection() {
   }
 }
 
-const navOrder = ['services', 'works', ...routes];
+const navOrder = ['services', 'works', 'home', 'details', 'interior', 'articles', 'contacts'];
 function paintHeader(from, to) {
   const key = value => value.startsWith('service/') ? 'services' : value;
   const start = navOrder.indexOf(key(from)), end = navOrder.indexOf(key(to));

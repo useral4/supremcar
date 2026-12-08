@@ -29,11 +29,12 @@ if (articleRoutes.some(route => !source[route]?.article || !source[route].blocks
 }
 const foot = fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/<template id="site-footer">\s*([\s\S]*?)\s*<\/template>/)[1];
 const phone = '+79267929970';
-const sections = [['Каталог','services'],['Работы','works'],['Кузов','home'],['Покраска деталей','details'],['Салон','interior'],['Контакты','contacts']];
+const sections = [['Каталог','services'],['Работы','works'],['Кузов','home'],['Покраска деталей','details'],['Салон','interior'],['Статьи','articles'],['Контакты','contacts']];
+const standaloneNav = {services:'services.html', articles:'stati.html'};
 function render({title, description, relative, body, canonical, photo, selected, type = 'website', date}) {
   const home = relative + 'index.html';
   const header = `<header class="header"><a class="brand" href="${home}" aria-label="SupRemCar, главная"><img src="${relative}assets/logo.png" width="690" height="162" alt="SupRemCar"></a>
-    <nav class="tabs" aria-label="Разделы">${sections.map(([label, hash]) => `<a href="${hash === 'services' ? relative + 'services.html' : home + '#' + hash}"${selected === hash ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+    <nav class="tabs" aria-label="Разделы">${sections.map(([label, hash]) => `<a href="${standaloneNav[hash] ? relative + standaloneNav[hash] : home + '#' + hash}"${selected === hash ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
     <a class="price" href="tel:${phone}" aria-label="Позвонить в SupRemCar: +7 926 792-99-70">+7 926 792-99-70</a></header>`;
   return `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -157,7 +158,7 @@ for (const [route, page] of Object.entries(source)) {
     ${caseImages}${linkList}${editorial(page, relative, route === '/o-kompanii')}${about}</article>`;
   write(route, {title:page.title || page.heading, description:page.description || page.heading, body, relative,
     canonical:data.site + route, photo:post?.cover?.src || page.blocks.find(row => row.type === 'image')?.src, date:post?.date,
-    selected: route.startsWith('/vypolnennye-raboty') ? 'works' : route === '/kontakty' ? 'contacts' : '',
+    selected: article || route === '/stati' ? 'articles' : route.startsWith('/vypolnennye-raboty') ? 'works' : route === '/kontakty' ? 'contacts' : '',
     type:article ? 'article' : 'website'});
 }
 fs.writeFileSync(path.join(root, '404.html'), render({title:'Страница не найдена | SupRemCar',

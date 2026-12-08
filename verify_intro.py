@@ -25,11 +25,11 @@ with sync_playwright() as runtime:
         assert page.locator('[data-nav="services"]').is_enabled()
         if screens:
             page.screenshot(path=screens / f'intro-{width}.png')
-        if width <= 700:
-            page.get_by_role('button', name='Пропустить заставку').click()
+        assert page.locator('.intro-stop').count() == 0
+        assert page.locator('.header').get_by_role('link', name='Статьи').is_visible()
         page.wait_for_function('!busy && state.selected[0] === 1')
         assert page.locator('.paint:not([hidden]) img').get_attribute('src').endswith('paint-intro-end.webp')
-        assert page.locator('#selected-link').get_attribute('href') == './pokraska-avto.html'
+        assert page.locator('#selected-link').get_attribute('href').endswith('/pokraska-avto.html')
         assert page.locator('.hero-intro video').count() == 0
         if screens:
             page.screenshot(path=screens / f'intro-end-{width}.png')
