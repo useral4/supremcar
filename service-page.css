@@ -94,6 +94,7 @@ html:has(.static-service),body.static-service{height:auto;min-height:100%;overfl
   .static-service .post-heading h1{font-size:29px;text-wrap:initial}
   .post-grid{display:block}
   .post-media{margin-bottom:16px}
+  .article-cover img{aspect-ratio:16/9;object-fit:cover}
   .post-outline{margin-top:10px}
   .post-outline details{display:block}
   .post-outline-wide{display:none}
@@ -107,7 +108,12 @@ html:has(.static-service),body.static-service{height:auto;min-height:100%;overfl
   .article-card-copy h2{font-size:17px;line-height:1.2}
   .article-index time{font-size:12px}
 }
-@media(max-width:360px){.static-service .post-heading h1{font-size:26px}}
+@media(max-width:360px){
+  .static-service .post-heading h1{font-size:24px}
+  .static-service main:has(.editorial-post){padding-top:12px}
+  .post-media{margin-bottom:12px}
+  .article-cover img{aspect-ratio:2/1}
+}
 .editorial-links{max-width:75ch;list-style:none;margin:0 0 24px;padding:0}
 .editorial-links a{display:block;padding:9px 0;border-bottom:1px solid #453532}
 .tilda-editorial{min-width:0;margin:20px 0;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
