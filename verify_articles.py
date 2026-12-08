@@ -69,7 +69,7 @@ with sync_playwright() as runtime:
     print(f'{len(articles)} articles: source body, order, original cover, date and canonical URL checked.', flush=True)
     page.close()
 
-    for width, height in ((1440, 900), (390, 844), (320, 568)):
+    for width, height in ((1440, 900), (1366, 768), (768, 1024), (390, 844), (320, 568)):
         page = browser.new_page(viewport={'width': width, 'height': height})
         errors, external = [], []
         page.on('pageerror', lambda error: errors.append(str(error)))
@@ -83,7 +83,16 @@ with sync_playwright() as runtime:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         if SCREENS:
             page.screenshot(path=SCREENS / f'article-{width}.png')
-        page.get_by_role('link', name='Все статьи').click()
+        if width > 740:
+            copy = page.locator('.post-grid>.tilda-editorial').bounding_box()
+            cover = page.locator('.article-cover').bounding_box()
+            assert abs(copy['y'] - cover['y']) < 2 and copy['x'] < cover['x']
+        else:
+            page.locator('.post-outline summary').click()
+            assert page.locator('.post-outline details a').first.is_visible()
+            page.locator('.post-outline details a').first.click()
+            assert urlsplit(page.url).fragment.startswith('article-section-')
+        page.locator('.post-back').click()
         assert urlsplit(page.url).path == '/stati' and not errors and not external, (errors, external)
         if width == 320:
             page.goto(BASE + '/stati/chem-otlichaetsia-lokal-nyj-remont-ot-polnogo')

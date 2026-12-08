@@ -87,7 +87,7 @@ function editorial(page, relative, introFirst = false) {
     const firstMedia = rows.shift();
     rows.splice(1, 0, firstMedia);
   }
-  return `<div class="tilda-editorial">${rows.map(row => {
+  const blocks = rows.map(row => {
     if (row.type === 'image') return `<figure class="editorial-image"><img src="${relative}${escape(row.src)}" width="${row.width}" height="${row.height}" alt="${escape(row.alt)}" loading="lazy" decoding="async"></figure>`;
     if (row.type === 'table') return `${row.title ? `<h2>${escape(row.title)}</h2>` : ''}<table class="editorial-prices"><thead><tr>${row.head.slice(0, 2).map(cell => `<th scope="col">${escape(cell)}</th>`).join('')}</tr></thead><tbody>${row.rows.map(cells =>
       cells.length === 1 ? `<tr><th colspan="2">${escape(cells[0])}</th></tr>` :
@@ -100,7 +100,44 @@ function editorial(page, relative, introFirst = false) {
     if (row.type === 'faq') return `<details class="article-faq"><summary>${sourceLinks(row.question, relative)}</summary><div>${body}</div></details>`;
     if (row.type === 'heading') return `<h2>${body}</h2>`;
     return /^\s*<(?:p|ul|ol|div|h[2-6]|blockquote)\b/i.test(body) ? body : `<p>${body}</p>`;
-  }).join('\n')}</div>`;
+  });
+  if (!page?.article) return `<div class="tilda-editorial">${blocks.join('\n')}</div>`;
+  const grouped = [];
+  for (let i = 0; i < blocks.length; i++) {
+    if (rows[i].type !== 'image') {
+      grouped.push(blocks[i]);
+      continue;
+    }
+    let end = i + 1;
+    while (rows[end]?.type === 'image') end++;
+    grouped.push(end - i === 1 ? blocks[i] :
+      `<div class="article-gallery">${blocks.slice(i, end).join('')}</div>`);
+    i = end - 1;
+  }
+  return `<div class="tilda-editorial">${grouped.join('\n')}</div>`;
+}
+
+function articleLayout(page, relative, back) {
+  const post = page.article;
+  const sections = [];
+  const headings = editorial(page, relative);
+  const level = /<h2>/.test(headings) ? 'h2' : 'h3';
+  const content = headings.replace(new RegExp(`<${level}>([\\s\\S]*?)</${level}>`, 'g'), (_, heading) => {
+    sections.push(heading.replace(/<[^>]*>/g, ''));
+    return `<${level} id="article-section-${sections.length}">${heading}</${level}>`;
+  });
+  const links = `<ul>${sections.map((label, index) =>
+    `<li><a href="#article-section-${index + 1}">${label}</a></li>`).join('')}</ul>`;
+  const outline = sections.length > 1 ? `<nav class="post-outline" aria-label="Содержание статьи">
+    <div class="post-outline-wide"><p>В этой статье</p>${links}</div>
+    <details><summary>В этой статье</summary>${links}</details></nav>` : '';
+  return `<article class="editorial-article editorial-post">
+    <header class="post-heading"><a class="post-back" href="${back}">Все статьи</a>
+    ${post ? articleDate(post.date) : ''}<h1>${escape(page.heading || page.title)}</h1></header>
+    <div class="post-grid"><aside class="post-media">
+    ${post?.cover?.src ? `<figure class="article-cover">${articleImage(post.cover, relative, false, post.cover.alt || '')}</figure>` : ''}
+    ${outline}</aside>${content}</div>
+    <a class="post-return" href="${back}">Все статьи</a></article>`;
 }
 
 for (const item of dist) {
@@ -152,9 +189,9 @@ for (const [route, page] of Object.entries(source)) {
     route === '/calculator' ? `<p class="editorial-notice">Онлайн-расчёт пока недоступен. <a href="./tseny.html">Посмотреть цены</a> или <a href="tel:${phone}">уточнить стоимость по телефону</a>.</p>` : '';
   const about = route === '/o-kompanii' && source['/']?.blocks.length
     ? `<section class="editorial-heading" id="supremcar"><h2>Кузовной сервис SupRemCar</h2>${editorial(source['/'], relative)}</section>` : '';
-  const body = `${parent && allRoutes.has(parent) ? `<a class="library-back" href="${linkTo(relative, parent)}">${article ? 'Все статьи' : escape(source[parent]?.heading || 'К разделу')}</a>` : ''}
-    <article class="editorial-article${article ? ' editorial-post' : ''}"><h1>${escape(caseItem ? caseItem.car + ': ' + caseItem.title : page.heading || page.title)}</h1>
-    ${post ? articleDate(post.date) + (post.cover?.src ? `<figure class="article-cover">${articleImage(post.cover, relative, false, post.cover.alt || '')}</figure>` : '') : ''}${notice}
+  const body = article ? articleLayout(page, relative, linkTo(relative, '/stati')) :
+    `${parent && allRoutes.has(parent) ? `<a class="library-back" href="${linkTo(relative, parent)}">${escape(source[parent]?.heading || 'К разделу')}</a>` : ''}
+    <article class="editorial-article"><h1>${escape(caseItem ? caseItem.car + ': ' + caseItem.title : page.heading || page.title)}</h1>${notice}
     ${caseImages}${linkList}${editorial(page, relative, route === '/o-kompanii')}${about}</article>`;
   write(route, {title:page.title || page.heading, description:page.description || page.heading, body, relative,
     canonical:data.site + route, photo:post?.cover?.src || page.blocks.find(row => row.type === 'image')?.src, date:post?.date,
