@@ -10,6 +10,7 @@ node_modules/
 outputs/
 playwright-report/
 test-results/
+dist-pages/
 hero-animation-*.txt
 assets/clips/*.gif
 Thumbs.db

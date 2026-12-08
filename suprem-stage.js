@@ -620,12 +620,13 @@ if (location.protocol !== 'file:') {
   const base = document.createElement('base');
   base.href = shellURL.href;
   document.head.prepend(base);
-  $('[data-nav="services"]').href = '/services';
+  $('[data-nav="services"]').href = localPageHref('/services');
 }
 function navigateService(path) {
   const hash = '#service' + path;
   if (location.protocol !== 'file:' && library.hasService(path)) {
-    if (location.pathname !== path || location.hash) history.pushState({servicePath: path}, '', path);
+    const url = localPageHref(path);
+    if (location.pathname !== url || location.hash) history.pushState({servicePath: path}, '', url);
     request('route', 'service' + path);
   } else if (location.pathname !== shellURL.pathname) {
     history.pushState(null, '', new URL(hash, shellURL));

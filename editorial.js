@@ -4,6 +4,7 @@ const editorialPages = new Map();
 
 function localPageHref(path) {
   const url = new URL('.' + path + '.html', document.baseURI);
+  if (document.querySelector('meta[name="pages-preview"]')) return url.pathname.slice(0, -5) + '/';
   return location.protocol === 'file:' ? url.href : url.pathname.slice(0, -5);
 }
 
