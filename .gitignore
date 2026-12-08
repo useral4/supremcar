@@ -1,0 +1,16 @@
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.venv/
+__pycache__/
+node_modules/
+outputs/
+playwright-report/
+test-results/
+hero-animation-*.txt
+assets/clips/*.gif
+Thumbs.db
+.DS_Store

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru" data-suprem>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SupRemCar | Кузовной сервис в Москве</title>
+  <meta name="description" content="Кузовной ремонт, покраска, полировка, детейлинг и химчистка авто в SupRemCar. Москва, Алтуфьевское шоссе, 31Б.">
+  <link rel="canonical" href="https://supremcar.ru/">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preload" as="image" href="assets/scenes/paint-intro-start.webp">
+  <link rel="stylesheet" href="vanta-stage.css">
+  <link rel="stylesheet" href="suprem-stage.css">
+  <link rel="stylesheet" href="stage-library.css">
+  <link rel="stylesheet" href="service-page.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="service-scenes.js"></script>
+  <script defer src="service-content.js"></script>
+  <script defer src="service-clips.js"></script>
+  <script defer src="clip-player.js"></script>
+  <script defer src="catalog-search.js"></script>
+  <script defer src="editorial.js"></script>
+  <script defer src="stage-library.js"></script>
+  <script defer src="suprem-stage.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="next-icon" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="skip-icon" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <main id="app" inert aria-label="SupRemCar">
+    <header class="header"></header>
+    <section id="dark" aria-label="Услуги SupRemCar">
+      <div id="world" aria-hidden="true"><div id="layers"></div></div>
+      <div id="interior" aria-hidden="true" hidden><div id="frame"></div></div>
+      <div id="ticker" aria-label="Услуги"><div id="track"></div></div>
+      <svg id="arrow" aria-hidden="true"><use href="#next-icon"/></svg>
+      <div id="wheelCards" aria-label="Покраска деталей кузова" hidden></div>
+      <div id="matCards" aria-label="Услуги для салона" hidden></div>
+      <aside class="selection" aria-labelledby="selected-name">
+        <div aria-live="polite">
+          <h1 id="selected-name">Кузовной ремонт и покраска автомобилей в Москве</h1>
+          <p id="selected-description"></p>
+          <p id="selection-scene" hidden></p>
+        </div>
+        <a id="selected-link" href="#services">Подробнее <svg aria-hidden="true"><use href="#next-icon"/></svg></a>
+      </aside>
+    </section>
+    <section id="light" aria-label="Контакты SupRemCar" hidden>
+      <div class="finish">
+        <div id="topbox"><img src="assets/scenes/roof.webp" alt="Красный автомобиль, вид сверху"></div>
+        <div id="specs">
+          <div class="spec"><div><small>Адрес</small>Москва, Алтуфьевское шоссе, 31Б</div></div>
+          <div class="spec"><div><small>График</small>Ежедневно, 10:00–20:00</div></div>
+          <div class="spec"><div><small>Телефон</small><a href="tel:+79267929970">+7 (926) 792-99-70</a></div></div>
+          <div class="spec"><div><small>Почта</small><a href="mailto:info@supremcar.ru">info@supremcar.ru</a></div></div>
+          <div class="spec"><a href="https://yandex.ru/maps/?text=Москва%2C%20Алтуфьевское%20шоссе%2C%2031Б">Построить маршрут</a></div>
+          <div class="spec"><a href="./kontakty.html">Все контакты</a></div>
+        </div>
+        <div data-site-footer></div>
+      </div>
+    </section>
+    <section id="library" class="library" aria-label="Каталог услуг" hidden inert>
+      <div class="library-scroll" id="library-scroll">
+        <div class="library-heading">
+          <h1>Каталог услуг</h1>
+          <form id="library-search" class="library-search" role="search">
+            <button type="submit" aria-label="Найти" title="Найти"><svg aria-hidden="true"><use href="#search-icon"/></svg></button>
+            <input id="library-query" type="search" role="combobox" aria-label="Найти услугу или марку" placeholder="Услуга или марка" aria-autocomplete="list" aria-expanded="false" aria-controls="library-suggestions" autocomplete="off" enterkeyhint="search" maxlength="100">
+            <button type="button" id="library-search-clear" aria-label="Очистить поиск" title="Очистить поиск" hidden><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+            <div id="library-suggestions" role="listbox" aria-label="Подсказки поиска" hidden></div>
+          </form>
+        </div>
+        <div class="library-layout">
+          <div class="library-filters" role="group" aria-label="Разделы каталога"></div>
+          <div><p id="library-count" role="status"></p><div id="library-results"></div></div>
+        </div>
+        <div data-site-footer></div>
+      </div>
+    </section>
+    <section id="portfolio" class="library portfolio" aria-label="Работы SupRemCar" hidden inert>
+      <div id="portfolio-overview" class="library-scroll">
+        <div class="portfolio-index">
+          <h1>Выполненные работы</h1>
+          <div id="portfolio-filters" role="group" aria-label="Виды работ"></div>
+          <ul id="portfolio-options" aria-label="Выполненные работы"></ul>
+          <p class="portfolio-all"><a href="./vypolnennye-raboty.html">Все работы и описания</a></p>
+        </div>
+        <div data-site-footer></div>
+      </div>
+      <div id="portfolio-detail" hidden>
+        <div class="portfolio-toolbar">
+          <button type="button" class="library-back" id="portfolio-back"><svg aria-hidden="true"><use href="#next-icon"/></svg>К списку работ</button>
+          <div class="portfolio-controls">
+            <button type="button" class="portfolio-prev" aria-label="Предыдущая работа" title="Предыдущая работа"><svg aria-hidden="true"><use href="#next-icon"/></svg></button>
+            <button type="button" class="portfolio-next" aria-label="Следующая работа" title="Следующая работа"><svg aria-hidden="true"><use href="#next-icon"/></svg></button>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <div class="portfolio-caption" aria-live="polite"><p id="portfolio-car"></p><h1 id="portfolio-title"></h1></div>
+          <div id="portfolio-photo" aria-label="Фотографии работы"></div>
+          <div id="portfolio-story"></div>
+        </div>
+        <div data-site-footer></div>
+      </div>
+    </section>
+    <section id="service-detail" class="library service-detail" aria-labelledby="library-detail-title" hidden inert>
+      <div class="library-scroll">
+        <a href="#services" class="library-back"><svg aria-hidden="true"><use href="#next-icon"/></svg> К каталогу</a>
+        <div class="library-detail-grid">
+          <figure><div id="library-detail-photo"></div><figcaption id="library-detail-zone"></figcaption></figure>
+          <div class="library-detail-copy">
+            <h1 id="library-detail-title"></h1>
+            <p id="library-detail-description"></p>
+            <a class="command" href="tel:+79267929970">Уточнить стоимость</a>
+          </div>
+        </div>
+        <div id="library-detail-more" class="service-more"></div>
+        <div data-site-footer></div>
+      </div>
+    </section>
+  </main>
+  <template id="header">
+    <a class="brand" href="#home" aria-label="SupRemCar, главная"><img src="assets/logo.png" width="690" height="162" alt="SupRemCar"></a>
+    <nav class="tabs" aria-label="Разделы">
+      <div class="pill" aria-hidden="true"></div>
+      <a href="./services.html" data-nav="services">Каталог</a><a href="#works" data-nav="works">Работы</a>
+      <a href="#home" data-nav="home">Кузов</a>
+      <a href="#details" data-nav="details">Покраска деталей</a>
+      <a href="#interior" data-nav="interior">Салон</a>
+      <a href="#contacts" data-nav="contacts">Контакты</a>
+    </nav>
+    <a class="price" href="tel:+79267929970" aria-label="Позвонить в SupRemCar: +7 926 792-99-70">+7 926 792-99-70</a>
+  </template>
+  <template id="site-footer">
+    <footer class="site-footer">
+      <div class="footer-contact">
+        <a class="footer-brand" href="./index.html" aria-label="SupRemCar, главная"><img src="assets/logo.png" width="690" height="162" alt="SupRemCar"></a>
+        <address>Москва, Алтуфьевское шоссе, 31Б<br><a href="tel:+79267929970">+7 (926) 792-99-70</a><br><a href="mailto:info@supremcar.ru">info@supremcar.ru</a></address>
+      </div>
+      <nav aria-label="Информация о сервисе">
+        <a href="./o-kompanii.html">О компании</a><a href="./tseny.html">Цены</a>
+        <a href="./stock.html">Акции</a><a href="./stati.html">Статьи</a>
+        <a href="./vypolnennye-raboty.html">Работы</a><a href="./otzyvy.html">Отзывы</a>
+      </nav>
+      <nav class="footer-legal" aria-label="Правовая информация">
+        <a href="./politika-konfidentsialnosti.html">Политика конфиденциальности</a>
+        <a href="./soglasie-na-obrabotku-personalnyh-dannyh.html">Согласие на обработку данных</a>
+        <a href="./cookie.html">Файлы cookie</a>
+      </nav>
+    </footer>
+  </template>
+  <noscript><nav class="site-footer no-script-nav" aria-label="SupRemCar">
+    <a href="./services.html">Каталог услуг</a><a href="./vypolnennye-raboty.html">Работы</a>
+    <a href="./o-kompanii.html">О компании</a><a href="./tseny.html">Цены</a>
+    <a href="./stock.html">Акции</a><a href="./stati.html">Статьи</a>
+    <a href="./kontakty.html">Контакты</a><a href="./politika-konfidentsialnosti.html">Политика конфиденциальности</a>
+    <a href="./cookie.html">Файлы cookie</a>
+  </nav></noscript>
+</body>
+</html>

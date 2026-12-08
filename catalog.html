@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="SupRemCar: кузовной ремонт, покраска, детейлинг и другие услуги в Москве.">
+  <title>SupRemCar | Кузовной ремонт и покраска в Москве</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="service-scenes.js"></script>
+  <script defer src="service-clips.js"></script>
+  <script defer src="clip-player.js"></script>
+  <script defer src="configurator-camera.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A18 18 0 0 1 4.1 12 18 18 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.9a2 2 0 0 1-.5 2.1L7.8 10a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 2.1-.5l2.9.5a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol>
+  </svg>
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="SupRemCar, главная"><img src="assets/logo.png" width="690" height="162" alt="SupRemCar"></a>
+    <nav class="tabs" aria-label="Разделы сайта">
+      <a href="index.html" data-page="home">Главная</a>
+      <a href="#services" data-page="services">Услуги</a>
+      <a href="#works" data-page="works">Работы</a>
+      <a href="#contacts" data-page="contacts">Контакты</a>
+    </nav>
+    <a class="header-phone" href="tel:+79267929970" aria-label="Позвонить: +7 (926) 792-99-70"><svg><use href="#i-phone"/></svg><span>+7 (926) 792-99-70</span></a>
+  </header>
+  <main>
+    <section id="home" class="view home" aria-labelledby="home-title">
+      <div class="config-heading">
+        <h1 id="home-title" tabindex="-1">Кузовной сервис SupRemCar</h1>
+        <a class="config-address" href="#contacts"><svg><use href="#i-pin"/></svg> Москва, Алтуфьевское шоссе, 31Б</a>
+      </div>
+      <div class="config-navigation">
+        <div class="config-groups" id="home-groups" role="group" aria-label="Направления услуг"></div>
+        <label id="home-brand-field" hidden>Марка <select id="home-brand"></select></label>
+      </div>
+      <div class="config-figure" aria-hidden="true">
+        <div class="home-stage" aria-hidden="true"><div class="camera-plate"><picture><source media="(max-width:760px)" srcset="assets/studio/profile-mobile.webp"><img src="assets/studio/profile.webp" alt="" fetchpriority="high"></picture></div></div>
+      </div>
+      <div class="config-caption" hidden><span id="home-zone"></span><span>Иллюстрация</span></div>
+      <div class="config-controls">
+        <div class="config-rail">
+          <button type="button" class="rail-prev" aria-label="Предыдущая услуга"><svg><use href="#i-arrow"/></svg></button>
+          <div class="config-options" id="home-options" role="group" aria-label="Услуги"></div>
+          <button type="button" class="rail-next" aria-label="Следующая услуга"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <aside class="config-copy" id="home-copy" hidden aria-labelledby="home-service-title">
+        <div aria-live="polite">
+          <h2 id="home-service-title"></h2>
+          <p id="home-service-description"></p>
+        </div>
+        <a class="button primary" href="tel:+79267929970"><svg><use href="#i-phone"/></svg> Уточнить стоимость</a>
+        <a id="home-service-link" class="config-more">Подробнее <svg><use href="#i-arrow"/></svg></a>
+      </aside>
+    </section>
+    <section id="services" class="view catalog" hidden aria-labelledby="services-title">
+      <header class="section-head">
+        <h2 id="services-title" tabindex="-1">Услуги SupRemCar</h2>
+        <label class="search"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="Найти услугу или марку" aria-label="Найти услугу или марку"></label>
+      </header>
+      <div class="catalog-body">
+        <div id="filters" class="filters" aria-label="Категории услуг"></div>
+        <div>
+          <p id="result-count" class="result-count" role="status"></p>
+          <div id="results"></div>
+        </div>
+      </div>
+    </section>
+    <section id="detail" class="view detail" hidden aria-labelledby="detail-title">
+      <div class="service-screen">
+        <figure class="service-figure">
+          <div class="service-stage" aria-hidden="true"></div>
+          <a class="detail-back" href="#services"><svg><use href="#i-arrow"/></svg> К каталогу</a>
+          <figcaption class="service-caption"><span id="service-zone"></span><span>Иллюстрация</span></figcaption>
+        </figure>
+        <div class="service-copy">
+          <h2 id="detail-title" tabindex="-1"></h2>
+          <p id="detail-description"></p>
+          <div class="contact-actions">
+            <a class="button primary" href="tel:+79267929970"><svg><use href="#i-phone"/></svg> Уточнить стоимость</a>
+          </div>
+        </div>
+      </div>
+      <div id="related"></div>
+    </section>
+    <section id="works" class="view work-view" hidden aria-labelledby="works-title">
+      <header class="section-head">
+        <h2 id="works-title" tabindex="-1">Выполненные работы</h2>
+        <a class="button secondary" href="https://supremcar.ru/vypolnennye-raboty">Все работы <svg><use href="#i-up"/></svg></a>
+      </header>
+      <div class="work-grid">
+        <div class="work-photo"></div>
+        <div id="work-options" class="work-options" aria-label="Примеры работ"></div>
+        <div class="work-caption" aria-live="polite">
+          <div><p id="work-car"></p><h3 id="work-title"></h3></div>
+          <a id="work-link" class="button secondary">Смотреть работу <svg><use href="#i-up"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="contacts" class="view contacts" hidden aria-labelledby="contacts-title">
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <h2 id="contacts-title" tabindex="-1">Контакты</h2>
+          <p>Москва, СВАО<br>Алтуфьевское шоссе, 31Б</p>
+          <p class="hours">Ежедневно, 10:00–20:00</p>
+          <div class="contact-actions">
+            <a class="button primary" href="tel:+79267929970"><svg><use href="#i-phone"/></svg> +7 (926) 792-99-70</a>
+            <a class="button secondary" href="https://yandex.ru/maps/?text=Москва%2C%20Алтуфьевское%20шоссе%2C%2031Б"><svg><use href="#i-pin"/></svg> Построить маршрут</a>
+          </div>
+          <a class="email" href="mailto:info@supremcar.ru">info@supremcar.ru</a>
+        </div>
+        <img class="contact-photo" src="assets/shop.webp" alt="Автомобиль в сервисе SupRemCar" loading="lazy">
+      </div>
+      <footer class="footer">
+        <div class="footer-brand"><img src="assets/logo-footer.png" width="690" height="162" alt="SupRemCar"></div>
+        <nav aria-label="Информация о SupRemCar">
+          <a href="https://supremcar.ru/o-kompanii">О компании</a>
+          <a href="https://supremcar.ru/tseny">Цены</a>
+          <a href="https://supremcar.ru/otzyvy">Отзывы</a>
+          <a href="https://supremcar.ru/stock">Акции</a>
+          <a href="https://supremcar.ru/stati">Статьи</a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+  <noscript><p class="no-script">Для интерактивного каталога нужен JavaScript. <a href="https://supremcar.ru/services">Услуги на основном сайте</a>.</p></noscript>
+</body>
+</html>
