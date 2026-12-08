@@ -129,14 +129,12 @@ function articleLayout(page, relative, back) {
   const links = `<ul>${sections.map((label, index) =>
     `<li><a href="#article-section-${index + 1}">${label}</a></li>`).join('')}</ul>`;
   const outline = sections.length > 1 ? `<nav class="post-outline" aria-label="Содержание статьи">
-    <div class="post-outline-wide"><p>В этой статье</p>${links}</div>
     <details><summary>В этой статье</summary>${links}</details></nav>` : '';
   return `<article class="editorial-article editorial-post">
     <header class="post-heading"><a class="post-back" href="${back}">Все статьи</a>
-    ${post ? articleDate(post.date) : ''}<h1>${escape(page.heading || page.title)}</h1></header>
-    <div class="post-grid"><aside class="post-media">
+    <h1>${escape(page.heading || page.title)}</h1>${post ? articleDate(post.date) : ''}</header>
     ${post?.cover?.src ? `<figure class="article-cover">${articleImage(post.cover, relative, false, post.cover.alt || '')}</figure>` : ''}
-    ${outline}</aside>${content}</div>
+    ${outline}${content}
     <a class="post-return" href="${back}">Все статьи</a></article>`;
 }
 

@@ -83,15 +83,14 @@ with sync_playwright() as runtime:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         if SCREENS:
             page.screenshot(path=SCREENS / f'article-{width}.png')
-        if width > 740:
-            copy = page.locator('.post-grid>.tilda-editorial').bounding_box()
-            cover = page.locator('.article-cover').bounding_box()
-            assert abs(copy['y'] - cover['y']) < 2 and copy['x'] < cover['x']
-        else:
-            page.locator('.post-outline summary').click()
-            assert page.locator('.post-outline details a').first.is_visible()
-            page.locator('.post-outline details a').first.click()
-            assert urlsplit(page.url).fragment.startswith('article-section-')
+        copy = page.locator('.editorial-post>.tilda-editorial').bounding_box()
+        cover = page.locator('.article-cover').bounding_box()
+        title = page.locator('.post-heading h1').bounding_box()
+        assert title['y'] < cover['y'] < copy['y'] and abs(copy['x'] - cover['x']) < 2
+        assert not page.locator('.post-outline details').evaluate('(el) => el.open')
+        page.locator('.post-outline summary').click()
+        page.locator('.post-outline details a').first.click()
+        assert urlsplit(page.url).fragment.startswith('article-section-')
         page.locator('.post-back').click()
         assert urlsplit(page.url).path == '/stati' and not errors and not external, (errors, external)
         if width == 320:
