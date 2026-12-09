@@ -66,6 +66,8 @@ a{color:inherit;text-decoration:none}
   #dark[data-step="0"] #ticker{position:relative;grid-row:2;inset:auto!important;margin-inline:-16px}
   #dark[data-step="0"] .selection{position:relative;grid-row:3;inset:auto}
   #dark[data-step="0"] .overview-photo img,#dark[data-step="0"] .hero-intro :is(video,img){position:absolute;inset:var(--stage-header) 0 auto;width:100%;height:var(--mobile-scene-height,75vw);object-fit:cover;object-position:center;mask-image:linear-gradient(to bottom,#000 87%,transparent)}
+  #dark[data-step="0"] .paint:first-child .hero-intro video{inset:0;width:100%;height:100%;mask-image:none}
+  #dark[data-step="0"]:has(.paint:first-child:not([hidden]) .hero-intro:not([hidden]) video)::after{display:block;height:46%;background:linear-gradient(transparent,#070505e8 74%,#070505)}
   .overview-wide img{mask-image:linear-gradient(to bottom,transparent 11%,#000 29% 56%,transparent 71%)}
   #frame .wide-scene img{position:absolute;top:clamp(86px,calc(42% - 37vw),230px);left:0;width:132%;height:auto;mask-image:linear-gradient(to bottom,transparent,#000 8% 87%,transparent)}
   #frame .cabin-work{background:#121212}

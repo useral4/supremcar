@@ -23,6 +23,9 @@ with sync_playwright() as runtime:
         assert video.evaluate('(v, file) => v.currentSrc.endsWith(file) && v.muted && v.playsInline && !v.loop', 'paint-intro' + suffix)
         assert not any('detailing-film' in url for url in videos)
         assert video.evaluate('v => v.videoWidth') == (1920 if width > 700 else 960)
+        if width <= 600:
+            assert video.bounding_box() == {'x': 0, 'y': 0, 'width': width, 'height': height}
+            assert video.evaluate('v => getComputedStyle(v).objectFit') == 'cover'
         assert page.locator('.tabs [data-nav="services"]').is_enabled()
         if screens:
             page.screenshot(path=screens / f'intro-{width}.png')
