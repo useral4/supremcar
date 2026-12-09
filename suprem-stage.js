@@ -104,15 +104,6 @@ function showSceneFilm(index) {
   video.muted = true;
   video.playsInline = true;
   video.preload = 'none';
-  const stop = index === 0 ? null : make('button', 'intro-stop', $('#dark'));
-  if (stop) {
-    stop.type = 'button';
-    stop.hidden = true;
-    stop.title = 'Пропустить видео детейлинга';
-    stop.setAttribute('aria-label', stop.title);
-    stop.innerHTML = '<svg aria-hidden="true"><use href="#skip-icon"/></svg>';
-    stop.onclick = () => void holdLastFrame(true);
-  }
   let closed = false;
   let settling = false;
 
@@ -123,24 +114,19 @@ function showSceneFilm(index) {
     video.removeAttribute('src');
     video.load();
     scene.remove();
-    stop?.remove();
     reduce.removeEventListener('change', dismiss);
     document.removeEventListener('visibilitychange', hideInBackground);
   }
   function hideInBackground() {
     if (document.hidden && !video.ended) dismiss();
   }
-  function pauseIntro(restoreFocus = false) {
+  function pauseIntro() {
     video.pause();
-    if (stop) {
-      if (restoreFocus && document.activeElement === stop) buttons[0][index].focus({preventScroll: true});
-      stop.hidden = true;
-    }
     document.removeEventListener('visibilitychange', hideInBackground);
   }
   async function holdLastFrame(advance = false) {
     if (closed || settling) return;
-    pauseIntro(true);
+    pauseIntro();
     if (index === 0) {
       // The paint layer owns the final frame; never leave it on the body layer.
       const lastFrame = layers[1].querySelector('img');
@@ -166,7 +152,6 @@ function showSceneFilm(index) {
   scene.hidden = true;
   video.addEventListener('playing', () => {
     scene.hidden = false;
-    if (stop) stop.hidden = false;
   }, {once: true});
   video.addEventListener('ended', () => void holdLastFrame(true), {once: true});
   video.addEventListener('error', dismiss, {once: true});
@@ -178,7 +163,7 @@ function showSceneFilm(index) {
     pauseIntro();
     return index === 0 ? dismiss : holdLastFrame;
   });
-  video.src = 'assets/scenes/' + file + (matchMedia('(max-width: 700px)').matches ? '-mobile' : '') + '.mp4';
+  video.src = 'assets/scenes/' + file + '.mp4';
   video.play().catch(dismiss);
 }
 
@@ -194,9 +179,9 @@ for (const [step, list] of sceneOptions.entries()) {
         + (item.sub ? '<span class="ticker-sub">' + item.sub + '</span>' : '');
       const layer = make('div', 'paint', $('#layers'));
       layer.style.backgroundColor = tones[index];
-      const photo = make('div', index < 2 ? 'overview-photo film-frame' : 'overview-photo', layer);
+      const photo = make('div', index < 2 || sceneFilms.has(index) ? 'overview-photo film-frame' : 'overview-photo', layer);
       photo.classList.toggle('overview-wide', index >= 2 && wideServicePhotos.has(item.path));
-      picture(item.file, photo, index !== 0);
+      picture(index === 3 ? 'scenes/detailing-film-start.webp' : item.file, photo, index !== 0);
       layers.push(layer);
     } else {
       control.innerHTML = '<div><b>' + number + ' ' + item.label + '</b><small>' + item.sub + '</small></div>';

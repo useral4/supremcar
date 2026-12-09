@@ -40,10 +40,10 @@ with sync_playwright() as browser_api:
         page.wait_for_function("!busy && state.selected[0] === 2")
         page.locator("#track .tk").nth(3).click()
         page.wait_for_function("!busy && state.selected[0] === 3")
-        assert page.locator(".paint:not([hidden]) img").get_attribute("src").endswith("detailing-wide.webp")
+        assert page.locator(".paint:not([hidden]) img").get_attribute("src").endswith("detailing-film-start.webp")
         page.wait_for_function("document.querySelector('.overview-wide img').naturalWidth > 0")
         assert page.locator(".overview-wide img").evaluate_all("""(images, landscape) =>
-            images.length === 1 && images.every(img => img.naturalWidth === 1672 &&
+            images.length === 1 && images.every(img => img.naturalWidth === 1920 &&
                 getComputedStyle(img).objectFit === (landscape ? 'cover' : 'contain'))""", width > height)
         if screens:
             page.screenshot(path=screens / f"detailing-{width}.png")

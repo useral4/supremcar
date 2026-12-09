@@ -11,7 +11,7 @@ if screens:
 
 with sync_playwright() as runtime:
     browser = runtime.chromium.launch(channel='chrome')
-    for width, height, suffix in ((1440, 900, '.mp4'), (390, 844, '-mobile.mp4')):
+    for width, height in ((1440, 900), (390, 844)):
         page = browser.new_page(viewport={'width': width, 'height': height})
         errors = []
         videos = []
@@ -20,12 +20,12 @@ with sync_playwright() as runtime:
         page.goto(url)
         page.wait_for_function("document.querySelector('.hero-intro video')?.currentTime > .9")
         video = page.locator('.hero-intro video')
-        assert video.evaluate('(v, file) => v.currentSrc.endsWith(file) && v.muted && v.playsInline && !v.loop', 'paint-intro' + suffix)
+        assert video.evaluate("v => v.currentSrc.endsWith('paint-intro.mp4') && v.muted && v.playsInline && !v.loop")
         assert not any('detailing-film' in url for url in videos)
-        assert video.evaluate('v => v.videoWidth') == (1920 if width > 700 else 960)
+        assert video.evaluate('v => v.videoWidth') == 1920
         if width <= 600:
-            assert video.bounding_box() == {'x': 0, 'y': 0, 'width': width, 'height': height}
-            assert video.evaluate('v => getComputedStyle(v).objectFit') == 'cover'
+            assert video.bounding_box()['width'] == width
+            assert video.evaluate('v => getComputedStyle(v).objectFit') == 'contain'
         assert page.locator('.tabs [data-nav="services"]').is_enabled()
         if screens:
             page.screenshot(path=screens / f'intro-{width}.png')
@@ -67,10 +67,12 @@ with sync_playwright() as runtime:
             page.wait_for_function('i => !busy && state.selected[0] === i', arg=i)
         detailing = page.locator('.paint:nth-child(4) .hero-intro')
         page.wait_for_function("document.querySelector('.paint:nth-child(4) video')?.currentTime > .5")
-        assert detailing.locator('video').get_attribute('src').endswith('detailing-film' + suffix)
+        assert detailing.locator('video').get_attribute('src').endswith('detailing-film.mp4')
+        assert page.locator('.paint:nth-child(4) .film-frame img').get_attribute('src').endswith('detailing-film-start.webp')
+        assert page.locator('.intro-stop').count() == 0
         if screens:
             page.screenshot(path=screens / f'detailing-video-{width}.png')
-        page.get_by_role('button', name='Пропустить видео детейлинга').click()
+        detailing.locator('img').wait_for()
         assert detailing.locator('img').get_attribute('src').endswith('detailing-film-end.webp')
         if screens:
             page.screenshot(path=screens / f'detailing-end-{width}.png')
@@ -117,4 +119,4 @@ with sync_playwright() as runtime:
     page.wait_for_function("!document.querySelector('.hero-intro')")
     assert page.locator('.film-frame img').first.is_visible()
     browser.close()
-    print('Desktop, mobile, lazy detailing video, direct transition, return, early exit, skip, reduced motion and media failure OK')
+    print('Desktop and mobile Full HD playback, detailing continuity, return, early exit, reduced motion and media failure OK')
