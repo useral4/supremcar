@@ -64,11 +64,8 @@ a{color:inherit;text-decoration:none}
   #dark[data-step="0"] #ticker{position:relative;grid-row:2;inset:auto!important;margin-inline:-16px}
   #dark[data-step="0"] .selection{position:relative;grid-row:3;inset:auto}
   #dark[data-step="0"] .overview-photo img,#dark[data-step="0"] .hero-intro :is(video,img){position:absolute;inset:var(--stage-header) 0 auto;width:100%;height:var(--mobile-scene-height,75vw);object-fit:cover;object-position:center;mask-image:linear-gradient(to bottom,#000 87%,transparent)}
-  #dark[data-step="0"] .paint:is(:first-child,:last-child)::after{content:"";position:absolute;inset:var(--stage-header) 0 auto;height:var(--mobile-scene-height,75vw);background:var(--film-surround) center/cover;filter:blur(18px);opacity:.28;pointer-events:none;z-index:-1}
-  #dark[data-step="0"] .paint:first-child{--film-surround:url("assets/scenes/paint-intro-start.webp")}
-  #dark[data-step="0"] .paint:last-child{--film-surround:url("assets/scenes/detailing-film-start.webp")}
-  #dark[data-step="0"] .paint:is(:first-child,:last-child) :is(.hero-intro,.film-frame){background:transparent}
-  #dark[data-step="0"] .paint:is(:first-child,:last-child) :is(.film-frame img,.hero-intro video,.hero-intro img){object-fit:contain;object-position:center;mask-image:none}
+  #dark[data-step="0"] .paint:is(:first-child,:last-child) :is(.film-frame img,.hero-intro video,.hero-intro img){inset:0;width:100%;height:100%;object-fit:cover;mask-image:none}
+  #dark[data-step="0"]:has(.paint:is(:first-child,:last-child):not([hidden]))::after{display:block;height:45%;background:linear-gradient(transparent,#070505e8 74%,#070505)}
   #dark[data-step="0"] .paint:has(.hero-intro:not([hidden])) .film-frame{visibility:hidden}
   .overview-wide img{mask-image:linear-gradient(to bottom,transparent 11%,#000 29% 56%,transparent 71%)}
   #frame .wide-scene img{position:absolute;top:clamp(86px,calc(42% - 37vw),230px);left:0;width:132%;height:auto;mask-image:linear-gradient(to bottom,transparent,#000 8% 87%,transparent)}

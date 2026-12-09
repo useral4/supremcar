@@ -24,8 +24,8 @@ with sync_playwright() as runtime:
         assert not any('detailing-film' in url for url in videos)
         assert video.evaluate('v => v.videoWidth') == 1920
         if width <= 600:
-            assert video.bounding_box()['width'] == width
-            assert video.evaluate('v => getComputedStyle(v).objectFit') == 'contain'
+            assert video.bounding_box() == {'x': 0, 'y': 0, 'width': width, 'height': height}
+            assert video.evaluate('v => getComputedStyle(v).objectFit') == 'cover'
         assert page.locator('.tabs [data-nav="services"]').is_enabled()
         if screens:
             page.screenshot(path=screens / f'intro-{width}.png')
@@ -64,12 +64,19 @@ with sync_playwright() as runtime:
         assert page.locator('.hero-intro video').count() == 0
         for i in (1, 2, 3):
             page.locator('#track .tk').nth(i).click()
+            page.wait_for_function("""() => {
+                const visible = [...document.querySelectorAll('.paint:not([hidden])')];
+                return busy && visible.length === 1 && !visible[0].style.clipPath &&
+                    Number(visible[0].style.opacity) > .1 && Number(visible[0].style.opacity) < .7;
+            }""")
             page.wait_for_function('i => !busy && state.selected[0] === i', arg=i)
         detailing = page.locator('.paint:nth-child(4) .hero-intro')
         page.wait_for_function("document.querySelector('.paint:nth-child(4) video')?.currentTime > .5")
         assert detailing.locator('video').get_attribute('src').endswith('detailing-film.mp4')
         assert page.locator('.paint:nth-child(4) .film-frame img').get_attribute('src').endswith('detailing-film-start.webp')
         assert page.locator('.intro-stop').count() == 0
+        if width <= 600:
+            assert detailing.locator('video').bounding_box() == {'x': 0, 'y': 0, 'width': width, 'height': height}
         if screens:
             page.screenshot(path=screens / f'detailing-video-{width}.png')
         detailing.locator('img').wait_for()

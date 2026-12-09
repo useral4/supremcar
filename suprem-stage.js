@@ -52,7 +52,6 @@ const clamp = t => Math.max(0, Math.min(1, t));
 const out = t => 1 - (1 - t) ** 3;
 const quart = t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
 const cubic = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-const paintCurve = [[0, 15], [.25 / .53, 64], [1, 316]];
 const cabinCurve = [[0, 9], [.07, 14], [.15, 19], [.22, 25], [.28, 29], [.37, 38], [.43, 62], [.52, 110], [.58, 200], [.65, 330]].map(([t, r]) => [t / .65, r]);
 const wipeCurve = [[0, 0], [.03, .03], [.086, .26], [.157, .53], [.229, .68], [.3, .77], [.371, .85], [.443, .895], [.57, .945], [.72, .975], [1, 1]];
 
@@ -308,7 +307,7 @@ async function changeOption(next, sameFrame = false) {
   const step = state.step, old = state.selected[step];
   if (step === 3 || next === old) return;
   const settleFilm = step === 0 ? startedFilms.get(old)?.() : null;
-  if (!sameFrame && step === 0 && old + next === 1) {
+  if (!sameFrame && step === 0) {
     const copy = $('.selection');
     selectionMotion?.cancel();
     let swapped = false;
@@ -330,6 +329,7 @@ async function changeOption(next, sameFrame = false) {
     });
     layers[next].style.opacity = '';
     copy.style.opacity = '';
+    if (!pending) showSceneFilm(next);
     return;
   }
   state.selected[step] = next;
@@ -349,13 +349,6 @@ async function changeOption(next, sameFrame = false) {
   if (sameFrame) {
     setLayers(list, next);
     await tween(480, t => { state.position = old + (next - old) * t; renderTicker(); }, cubic);
-  } else if (step === 0) {
-    const x = geometry.w * .5, y = geometry.cy;
-    circle(incoming, 0, x, y);
-    await Promise.all([
-      tween(620, t => { state.position = old + (next - old) * t; renderTicker(); }, cubic),
-      tween(530, t => circle(incoming, radius(x, y) * curve(paintCurve, t, true) / 316, x, y), undefined, 100)
-    ]);
   } else if (step === 1) {
     const direction = Math.sign(next - old);
     const push = t => {
