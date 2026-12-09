@@ -260,8 +260,8 @@ function placeMobileControls() {
   const active = controls[state.step];
   if (active.hidden) return;
   if (state.step === 0) {
-    const tickerLimit = $('.selection').getBoundingClientRect().top - active.offsetHeight - 8;
-    active.style.top = Math.max($('.header').offsetHeight, Math.min(geometry.oy + 46, tickerLimit)) + 'px';
+    const height = active.offsetTop - $('.header').offsetHeight - 8;
+    dark.style.setProperty('--mobile-scene-height', Math.max(0, height) + 'px');
   } else {
     dark.style.setProperty('--scene-copy-bottom', (dark.clientHeight - active.getBoundingClientRect().top + 8) + 'px');
   }

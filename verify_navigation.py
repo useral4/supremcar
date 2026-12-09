@@ -51,6 +51,14 @@ with sync_playwright() as pw:
             page.wait_for_function("!busy && state.selected[0] === 1")
             page.wait_for_function("""document.querySelector('#ticker').getBoundingClientRect().bottom
               < document.querySelector('.selection').getBoundingClientRect().top""")
+            assert page.locator('.tk:visible').count() == 4
+            assert page.locator('#selected-link').evaluate('el => el.getBoundingClientRect().bottom <= innerHeight')
+            assert page.evaluate("""() => {
+              const photo = document.querySelector('.paint:not([hidden]) .overview-photo img');
+              const gap = document.querySelector('#ticker').getBoundingClientRect().top
+                - photo.getBoundingClientRect().bottom;
+              return gap >= 0 && gap <= 20;
+            }""")
             choose('details')
             page.wait_for_function("!busy && activeRoute === 'details'")
             page.wait_for_function("""document.querySelector('.selection').getBoundingClientRect().bottom
