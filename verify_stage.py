@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+from verify_header_helpers import choose_header
 
 from playwright.sync_api import sync_playwright
 
@@ -32,7 +33,7 @@ with sync_playwright() as browser_api:
         assert page.locator("#selected-name").inner_text() == "Покраска авто"
         assert page.locator(".paint:not([hidden]) img").get_attribute("src").endswith("paint-intro-end.webp")
         assert page.locator("#ticker .dot").count() == 0
-        assert page.locator('[data-nav="details"]').inner_text() == "Покраска деталей"
+        assert page.locator('.tabs [data-nav="details"]').inner_text() == "Покраска деталей"
         if screens:
             page.screenshot(path=screens / f"paint-prep-{width}.png")
         page.locator("#track .tk").nth(2).click()
@@ -47,7 +48,7 @@ with sync_playwright() as browser_api:
         if screens:
             page.screenshot(path=screens / f"detailing-{width}.png")
         page.evaluate("window.originalHeader = document.querySelector('.header')")
-        page.locator('[data-nav="details"]').click()
+        choose_header(page, 'details')
         page.wait_for_function("!busy && state.step === 1 && state.zoom === 1")
         assert page.locator("#wheelCards .wc").count() == 3
         assert page.locator("#frame .shot:not([hidden]) img").get_attribute("src").endswith("prep-bumper-wide.webp")
@@ -71,7 +72,7 @@ with sync_playwright() as browser_api:
         )
         if screens:
             page.screenshot(path=screens / f"roof-{width}.png")
-        page.locator('[data-nav="interior"]').click()
+        choose_header(page, 'interior')
         page.wait_for_function("""() => [...document.querySelectorAll('#frame .shot:not([hidden])')]
             .some(el => el.style.clipPath.startsWith('inset') && el.style.transform.includes('translateY'))""")
         if screens:
@@ -100,17 +101,17 @@ with sync_playwright() as browser_api:
         assert page.locator("#library-detail-photo img").get_attribute("src").endswith("cabin-alcantara.webp")
         page.go_back()
         page.wait_for_function("!busy && activeRoute === 'interior'")
-        page.locator('[data-nav="contacts"]').click()
+        choose_header(page, 'contacts')
         page.wait_for_function("document.querySelector('#light').style.clipPath.startsWith('polygon')")
         page.wait_for_function("!busy && state.step === 3")
         assert page.locator("#specs a[href^='tel:']").get_attribute("href") == "tel:+79267929970"
         if screens:
             page.screenshot(path=screens / f"contact-{width}.png")
-        page.locator('[data-nav="home"]').click()
+        choose_header(page, 'home')
         page.wait_for_function("!busy && state.step === 0")
         assert page.locator("#light").is_hidden()
         assert page.locator("#light").evaluate("el => el.style.clipPath === ''")
-        page.locator('[data-nav="works"]').click()
+        choose_header(page, 'works')
         page.wait_for_function("document.querySelector('#portfolio').style.clipPath.startsWith('inset')")
         page.wait_for_function("!busy && activeRoute === 'works'")
         assert page.locator("#portfolio-options button").count() == 9
@@ -126,7 +127,7 @@ with sync_playwright() as browser_api:
         assert page.locator('.header [data-next]').count() == 0
         if screens:
             page.screenshot(path=screens / f"works-{width}.png")
-        page.locator('[data-nav="services"]').click()
+        choose_header(page, 'services')
         page.wait_for_function("document.querySelector('#library').style.clipPath.startsWith('inset')")
         page.wait_for_function("!busy && activeRoute === 'services'")
         assert page.locator("#library-results a").count() == 47

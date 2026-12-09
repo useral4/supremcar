@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      rollback_before_mobile_menu:
+        description: Publish the saved version before the mobile menu and transition changes
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.rollback_before_mobile_menu && 'refs/tags/before-mobile-menu' || github.sha }}
       - uses: actions/configure-pages@v5
       - run: node build_service_pages.js
       - run: node build_pages_preview.js "/${GITHUB_REPOSITORY#*/}/"

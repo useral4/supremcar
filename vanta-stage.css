@@ -15,6 +15,7 @@ svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;strok
 .brand{font-size:20px;font-weight:400;white-space:nowrap;line-height:1}
 .tabs{--nav-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(136px,1.35fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);position:relative;display:grid;grid-template-columns:var(--nav-columns);height:48px;background:var(--bar);isolation:isolate;border-radius:5px;padding:0}
 .pill{position:absolute;inset:0 auto 0 0;background:var(--light);border-radius:4px;z-index:-1;pointer-events:none}
+.mobile-menu{display:none}
 .tabs button,.tabs span{display:grid;place-items:center;min-width:0;font-size:12px;padding:2px;color:#e8e2e0;white-space:nowrap}
 .tabs span{color:#aa9d9a}
 .tabs button[aria-current=step]{color:#1c1717}
@@ -92,15 +93,27 @@ dialog .command{color:#9e2f26}
   #specs{width:min(100%,640px)}
 }
 @media(max-width:600px){
-  .header{padding:12px 16px 0;min-height:90px;gap:8px 9px}
+  .header{padding:0 16px;min-height:68px;grid-template-columns:1fr max-content 44px;gap:12px}
   .brand{font-size:16px}
   .price{font-size:16px}
   .command{min-height:36px;padding:0 10px;gap:5px;font-size:11px}
-  .tabs{height:auto;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:44px;gap:2px;padding:2px}
-  .tabs a{grid-column:span 3}
-  .tabs a:nth-last-child(-n+3){grid-column:span 4}
-  .tabs .pill{display:none}
-  .tabs a[aria-current]{background:var(--light);color:#241915;border-radius:4px}
+  .header .tabs{display:none}
+  .header>.price{grid-column:2;grid-row:1}
+  .mobile-menu{display:block;grid-column:3;grid-row:1}
+  .mobile-menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid #55423d;border-radius:4px;cursor:pointer;color:#fff4ef}
+  .mobile-menu summary::-webkit-details-marker{display:none}
+  .mobile-menu summary:focus-visible{outline:2px solid var(--accent)}
+  .mobile-menu summary span{position:relative;width:18px;height:16px}
+  .mobile-menu summary span::before,.mobile-menu summary span::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;top:5px}
+  .mobile-menu summary span::after{top:11px}
+  .mobile-menu[open] summary span::before{transform:translateY(3px) rotate(45deg)}
+  .mobile-menu[open] summary span::after{transform:translateY(-3px) rotate(-45deg)}
+  .mobile-menu nav{position:absolute;inset:100% 0 auto;z-index:2;display:grid;background:#171212;border-bottom:1px solid #55423d;padding:4px 16px 12px;max-height:calc(100dvh - 68px);overflow:auto;box-shadow:0 12px 22px #0006}
+  .mobile-menu nav a{display:flex;align-items:center;min-height:46px;padding:8px 10px;border-bottom:1px solid #362927;color:#f5ebe8;font-size:16px}
+  .mobile-menu nav a[aria-current]{background:#342422;color:#ffad9d}
+  @media(prefers-reduced-motion:no-preference){
+    .mobile-menu[open] nav{animation:menu-arrival 190ms cubic-bezier(.22,1,.36,1) both}
+  }
   .tabs button,.tabs span{font-size:10px}
   .tk{width:128px;margin-left:-64px;font-size:17px}
   .tk:not(:last-child)::after{right:0;height:48px}
@@ -121,7 +134,8 @@ dialog .command{color:#9e2f26}
   .spec{min-height:75px;padding:9px;font-size:13px}
   .spec img{width:40px;height:40px}
 }
-@media(max-height:500px) and (orientation:landscape){
+@keyframes menu-arrival{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media(max-height:500px) and (orientation:landscape) and (min-width:601px){
   .header{min-height:64px}
   .finish{inset-block-start:100px}
   .wc{min-height:58px;flex-direction:row}

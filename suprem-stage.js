@@ -445,10 +445,27 @@ function diagonalSheet(panel, t, entering) {
   }
 }
 
-async function changeStep(next) {
+async function changeStep(next, behindSheet = false) {
   const from = state.step;
   if (next === from) return;
   const panel = $('#light');
+  if (behindSheet && next !== 3) {
+    state.step = next;
+    panel.hidden = true;
+    panel.inert = true;
+    $('#dark').inert = false;
+    updateSelection();
+    showControls(next, next);
+    state.zoom = next ? 1 : 0;
+    renderCamera();
+    overlay.hidden = next === 0;
+    overlay.style.clipPath = '';
+    if (next) {
+      const all = [...detailLayers, ...cabinLayers];
+      setLayers(all, all.indexOf((next === 1 ? detailLayers : cabinLayers)[state.selected[next]]));
+    }
+    return;
+  }
   state.step = next;
   if (next === 3) {
     panel.hidden = false; panel.inert = false; $('#dark').inert = true;
@@ -580,12 +597,10 @@ async function changeRoute(next) {
     if (outgoing) outgoing.hidden = true;
     if (outgoing === $('#service-detail')) library.leaveService();
   } else {
-    const stage = changeStep(routes.indexOf(next));
+    const stage = changeStep(routes.indexOf(next), Boolean(outgoing));
     if (outgoing) {
       outgoing.inert = true;
-      await Promise.all([header, stage, tween(650, t => {
-        outgoing.style.clipPath = next === 'contacts' ? `inset(0 ${t * 100}% 0 0)` : `inset(0 0 ${t * 100}% 0)`;
-      }, cubic)]);
+      await Promise.all([header, stage, tween(720, t => diagonalSheet(outgoing, t, false), t => curve(wipeCurve, t))]);
       outgoing.hidden = true;
       outgoing.style.clipPath = '';
       if (outgoing === $('#service-detail')) library.leaveService();
@@ -598,7 +613,8 @@ async function changeRoute(next) {
   void settleFilm?.();
   if (focusStep && !(next === 'services' && from.startsWith('service/') && document.activeElement?.matches('[data-last-opened]')) && !document.activeElement?.closest('.header')) {
     const key = next.startsWith('service/') ? 'services' : next;
-    $(`[data-nav="${key}"]`)?.focus({preventScroll: true});
+    const focusTarget = matchMedia('(max-width: 600px)').matches ? $('.mobile-menu summary') : $(`.tabs [data-nav="${key}"]`);
+    focusTarget?.focus({preventScroll: true});
   }
   focusStep = false;
 }
@@ -633,6 +649,25 @@ async function run() {
 }
 
 $('.header').append($('#header').content.cloneNode(true));
+const mobileMenu = $('.mobile-menu');
+const mobileToggle = mobileMenu.querySelector('summary');
+mobileMenu.querySelector('nav').append(...$$('.header .tabs a').map(link => link.cloneNode(true)));
+mobileMenu.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !mobileMenu.open) return;
+  event.preventDefault();
+  event.stopPropagation();
+  mobileMenu.open = false;
+  mobileToggle.focus();
+});
+document.addEventListener('pointerdown', event => {
+  if (mobileMenu.open && !mobileMenu.contains(event.target)) mobileMenu.open = false;
+});
+mobileMenu.addEventListener('click', event => {
+  if (event.target.closest('a')) {
+    mobileMenu.open = false;
+    if (event.detail === 0) mobileToggle.focus();
+  }
+});
 $$('[data-site-footer]').forEach(node => node.replaceWith($('#site-footer').content.cloneNode(true)));
 const shellURL = new URL(location.href);
 shellURL.hash = '';
@@ -640,7 +675,7 @@ if (location.protocol !== 'file:') {
   const base = document.createElement('base');
   base.href = shellURL.href;
   document.head.prepend(base);
-  $('[data-nav="services"]').href = localPageHref('/services');
+  $$('[data-nav="services"]').forEach(link => { link.href = localPageHref('/services'); });
 }
 function navigateService(path) {
   const hash = '#service' + path;

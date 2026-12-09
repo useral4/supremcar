@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+from verify_header_helpers import choose_header
 
 from playwright.sync_api import sync_playwright
 
@@ -61,7 +62,7 @@ with sync_playwright() as runtime:
         assert buttons.count() == 1
         buttons.first.click()
         page.locator('#portfolio-detail').wait_for()
-        page.locator('[data-nav="works"]').click()
+        choose_header(page, 'works')
         assert page.locator('#portfolio-detail').is_hidden() and buttons.count() == 1
         assert not errors, errors
         page.close()

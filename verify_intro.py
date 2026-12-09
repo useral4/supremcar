@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+from verify_header_helpers import choose_header
 
 from playwright.sync_api import sync_playwright
 
@@ -22,11 +23,11 @@ with sync_playwright() as runtime:
         assert video.evaluate('(v, file) => v.currentSrc.endsWith(file) && v.muted && v.playsInline && !v.loop', 'paint-intro' + suffix)
         assert not any('detailing-film' in url for url in videos)
         assert video.evaluate('v => v.videoWidth') == (1920 if width > 700 else 960)
-        assert page.locator('[data-nav="services"]').is_enabled()
+        assert page.locator('.tabs [data-nav="services"]').is_enabled()
         if screens:
             page.screenshot(path=screens / f'intro-{width}.png')
         assert page.locator('.intro-stop').count() == 0
-        assert page.locator('.header').get_by_role('link', name='Статьи').is_visible()
+        assert page.locator('.header .tabs').is_visible() or page.locator('.mobile-menu summary').is_visible()
         page.wait_for_function('!busy && state.selected[0] === 1')
         assert page.locator('.paint:not([hidden]) img').get_attribute('src').endswith('paint-intro-end.webp')
         assert page.locator('#selected-link').get_attribute('href').endswith('/pokraska-avto.html')
@@ -52,9 +53,9 @@ with sync_playwright() as runtime:
         assert page.locator('.paint:not([hidden]) img').get_attribute('src').endswith('paint-intro-end.webp')
         page.locator('#track .tk').first.click()
         page.wait_for_function('!busy && state.selected[0] === 0')
-        page.locator('[data-nav="services"]').click()
+        choose_header(page, 'services')
         page.wait_for_function("!busy && activeRoute === 'services'")
-        page.locator('[data-nav="home"]').click()
+        choose_header(page, 'home')
         page.wait_for_function("!busy && activeRoute === 'home'")
         assert page.locator('.paint:not([hidden]) img').get_attribute('src').endswith('paint-intro-start.webp')
         assert page.locator('.hero-intro video').count() == 0
@@ -85,7 +86,7 @@ with sync_playwright() as runtime:
     page = browser.new_page()
     page.goto(url)
     page.wait_for_function("document.querySelector('.hero-intro video')?.currentTime > .9")
-    page.locator('[data-nav="details"]').click()
+    choose_header(page, 'details')
     page.wait_for_function("busy && state.step === 1")
     assert page.locator('.hero-intro video').evaluate('v => v.paused')
     page.wait_for_function("!busy && activeRoute === 'details'")

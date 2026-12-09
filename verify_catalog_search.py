@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+from verify_header_helpers import choose_header
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -59,7 +60,7 @@ with sync_playwright() as runtime:
         query.fill('химка')
         options.first.click()
         page.wait_for_function("!busy && activeRoute.endsWith('/himchistka-salona-avtomobilya')")
-        page.locator('[data-nav="works"]').click()
+        choose_header(page, 'works')
         page.wait_for_function("!busy && activeRoute === 'works'")
         works = page.locator('#portfolio-options')
         work_filters = page.locator('#portfolio-filters')

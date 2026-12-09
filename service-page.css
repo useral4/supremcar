@@ -126,7 +126,6 @@ html:has(.static-service),body.static-service{height:auto;min-height:100%;overfl
 .static-catalog-list ul{margin:0;padding:0;list-style:none}
 .static-catalog-list a{display:block;min-height:36px;padding:8px 0;border-top:1px solid #423330;overflow-wrap:anywhere}
 @media(max-width:600px){
-  .static-service .header{padding-bottom:8px}
   .static-service h1{font-size:28px}
   .service-more h2{font-size:19px}
   .static-catalog-list{grid-template-columns:1fr}

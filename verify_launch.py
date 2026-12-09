@@ -52,7 +52,7 @@ with sync_playwright() as runtime:
         page.on('response', lambda response: failures.append(response.url) if response.status >= 400 else None)
         page.on('request', lambda request: external.append(request.url) if not request.url.startswith(base + '/') else None)
         page.goto(base + '/#services')
-        assert page.locator('[data-nav="services"]').get_attribute('href') == '/services'
+        assert page.locator('.tabs [data-nav="services"]').get_attribute('href') == '/services'
         heading = page.locator('.library-heading')
         heading.wait_for()
         start = heading.bounding_box()['y']

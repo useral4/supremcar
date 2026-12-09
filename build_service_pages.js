@@ -33,8 +33,10 @@ const sections = [['Каталог','services'],['Работы','works'],['Ку�
 const standaloneNav = {services:'services.html', articles:'stati.html'};
 function render({title, description, relative, body, canonical, photo, selected, type = 'website', date}) {
   const home = relative + 'index.html';
+  const navLinks = sections.map(([label, hash]) => `<a href="${standaloneNav[hash] ? relative + standaloneNav[hash] : home + '#' + hash}"${selected === hash ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const header = `<header class="header"><a class="brand" href="${home}" aria-label="SupRemCar, главная"><img src="${relative}assets/logo.png" width="690" height="162" alt="SupRemCar"></a>
-    <nav class="tabs" aria-label="Разделы">${sections.map(([label, hash]) => `<a href="${standaloneNav[hash] ? relative + standaloneNav[hash] : home + '#' + hash}"${selected === hash ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+    <nav class="tabs" aria-label="Разделы">${navLinks}</nav>
+    <details class="mobile-menu"><summary aria-label="Меню"><span aria-hidden="true"></span></summary><nav aria-label="Разделы сайта">${navLinks}</nav></details>
     <a class="price" href="tel:${phone}" aria-label="Позвонить в SupRemCar: +7 926 792-99-70">+7 926 792-99-70</a></header>`;
   return `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
